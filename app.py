@@ -520,7 +520,7 @@ st.markdown(
     """
 <div style="text-align:center;color:gray;font-size:15px;">
 © 2026 <b>AI Career Assistant</b> |
-Developed with ❤️ by <b>Aqsa Awan</b>
+Developed with by <b>Aqsa Awan</b>
 </div>
 """,
     unsafe_allow_html=True
