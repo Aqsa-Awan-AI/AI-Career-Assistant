@@ -36,6 +36,22 @@ from modules.resume_match import resume_match_page
 from modules.career_guidance import career_guidance_page
 
 # ==========================================
+# Image Loader - Works Locally and on Streamlit Cloud
+# ==========================================
+
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+def show_image(image_name):
+    image_path = BASE_DIR / "assets" / image_name
+
+    if image_path.is_file():
+        st.image(str(image_path), width="stretch")
+    else:
+        st.warning(f"Image not found: {image_name}")
+
+# ==========================================
 # Custom CSS
 # ==========================================
 
@@ -220,10 +236,7 @@ Start exploring using the sidebar.
 
     with right:
 
-        st.image(
-            "assets/home.png",
-            use_container_width=True
-        )
+        show_image("home.png")
 
     st.markdown("---")
 
@@ -273,10 +286,7 @@ Start exploring using the sidebar.
 
 elif selected_page == "📄 Resume Analyzer":
 
-    st.image(
-        "assets/resume.png",
-        use_container_width=True
-    )
+    show_image("resume.png")
 
     st.subheader("📄 Resume Analyzer")
 
@@ -341,10 +351,7 @@ elif selected_page == "📄 Resume Analyzer":
 
 elif selected_page == "🎯 ATS Checker":
 
-    st.image(
-        "assets/ats.png",
-        use_container_width=True
-    )
+    show_image("ats.png")
 
     st.subheader("🎯 ATS Checker")
 
@@ -467,10 +474,7 @@ Skills Detected: {', '.join(found_skills) if found_skills else 'None'}
 
 elif selected_page == "💼 Cover Letter Generator":
 
-    st.image(
-        "assets/cover_letter.png",
-        use_container_width=True
-    )
+    show_image("cover_letter.png")
 
     cover_letter_page()
 
@@ -481,10 +485,7 @@ elif selected_page == "💼 Cover Letter Generator":
 
 elif selected_page == "🎤 Interview Preparation":
 
-    st.image(
-        "assets/interview.png",
-        use_container_width=True
-    )
+    show_image("interview.png")
 
     interview_page()
 
@@ -495,10 +496,7 @@ elif selected_page == "🎤 Interview Preparation":
 
 elif selected_page == "📊 Resume vs Job Description":
 
-    st.image(
-        "assets/resume_match.png",
-        use_container_width=True
-    )
+    show_image("resume_match.png")
 
     resume_match_page()
 
